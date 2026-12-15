@@ -70,12 +70,12 @@ html[data-theme="dark"] .rp-theme-toggle:hover {
     z-index: 25;
     pointer-events: none;
     opacity: 0;
-    background: radial-gradient(360px circle at var(--gx, 50vw) var(--gy, 40vh), rgba(216, 183, 106, .17), rgba(216, 183, 106, 0) 68%);
+    background: radial-gradient(430px circle at var(--gx, 50vw) var(--gy, 40vh), rgba(216, 183, 106, .26), rgba(216, 183, 106, 0) 70%);
     transition: opacity .55s ease;
 }
 .rp-theme-glow.is-on { opacity: 1; }
 html[data-theme="dark"] .rp-theme-glow {
-    background: radial-gradient(380px circle at var(--gx, 50vw) var(--gy, 40vh), rgba(232, 198, 132, .14), rgba(232, 198, 132, 0) 70%);
+    background: radial-gradient(450px circle at var(--gx, 50vw) var(--gy, 40vh), rgba(232, 198, 132, .22), rgba(232, 198, 132, 0) 72%);
 }
 @media (hover: none), (pointer: coarse) {
     .rp-theme-glow { display: none; }
