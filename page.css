@@ -1090,75 +1090,6 @@ body { background: var(--ds-page); }
     .rp-cert:hover { transform: none; }
 }
 
-/* ============================================================
-   The page's own cursor: a mint data ring that trails the
-   pointer, with a solid dot riding exactly on it. Only switched
-   on for a fine pointer with motion allowed, so touch and
-   reduced-motion visitors keep the system cursor.
-   ============================================================ */
-html.rp-cursor-on,
-html.rp-cursor-on * { cursor: none !important; }
-
-.rp-cursor-ring,
-.rp-cursor-arc,
-.rp-cursor-dot {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 9999;
-    pointer-events: none;
-    opacity: 0;
-    scale: 1;
-    transition: opacity .28s ease, scale .4s cubic-bezier(.2, .8, .2, 1);
-    will-change: transform;
-}
-.rp-cursor-ring.is-live,
-.rp-cursor-arc.is-live,
-.rp-cursor-dot.is-live { opacity: 1; }
-
-/* A hairline that inverts whatever it crosses, so it reads on paper and on the dark panel alike. */
-.rp-cursor-ring {
-    width: 42px;
-    height: 42px;
-    margin: -21px 0 0 -21px;
-    border-radius: 50%;
-    border: 2px solid #fff;
-    mix-blend-mode: difference;
-}
-/* A mint arc that keeps turning, like a gauge needle. */
-.rp-cursor-arc {
-    width: 42px;
-    height: 42px;
-    margin: -21px 0 0 -21px;
-    border-radius: 50%;
-    background: conic-gradient(from 0deg, rgba(115, 168, 154, 0) 0 56%, var(--rp-teal) 82%, var(--rp-mint) 94%, rgba(115, 168, 154, 0) 100%);
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.4px));
-    mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.4px));
-    animation: rp-cursor-spin 2.6s linear infinite;
-}
-@keyframes rp-cursor-spin { to { rotate: 360deg; } }
-
-.rp-cursor-dot {
-    width: 6px;
-    height: 6px;
-    margin: -3px 0 0 -3px;
-    border-radius: 50%;
-    background: #fff;
-    mix-blend-mode: difference;
-}
-
-.rp-cursor-ring[data-mode="link"],
-.rp-cursor-arc[data-mode="link"] { scale: 1.34; }
-.rp-cursor-ring[data-mode="zoom"],
-.rp-cursor-arc[data-mode="zoom"] { scale: 1.8; }
-.rp-cursor-ring[data-mode="open"],
-.rp-cursor-arc[data-mode="open"] { scale: 2.1; }
-.rp-cursor-dot[data-mode="link"] { scale: .5; }
-.rp-cursor-dot[data-mode="zoom"] { scale: 0; }
-.rp-cursor-dot[data-mode="open"] { scale: .35; }
-.rp-cursor-ring.is-down,
-.rp-cursor-arc.is-down { scale: .82; }
-
 /* ---------- every figure answers the pointer ---------- */
 .rp-num { position: relative; display: inline-block; }
 .rp-num-in { display: inline-block; }
@@ -1188,7 +1119,6 @@ html.rp-cursor-on * { cursor: none !important; }
 .rp-num-tick:hover { transform: translateY(-2px) rotate(-5deg) scale(1.14); color: var(--rp-terra); }
 
 @media (prefers-reduced-motion: reduce) {
-    .rp-cursor-ring::before { animation: none !important; }
     .rp-num:hover .rp-num-in { animation: none !important; }
     .rp-num::after { transition: none; }
     .rp-num-tick,
